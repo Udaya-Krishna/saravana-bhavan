@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Saravana Bhavan — Authentic South Indian Cuisine</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --saffron: #E07B39;
+    --saffron-dark: #B85C1A;
+    --cream: #FAF3E0;
+    --cream-dark: #F0E4C4;
+    --brown: #5C3A1E;
+    --brown-light: #8B5E3C;
+    --green: #3A6B35;
+    --green-light: #5A8A54;
+    --text-dark: #2C1A0E;
+    --text-mid: #5C3A1E;
+    --text-light: #8B6A4F;
+    --white: #FFFDF7;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(44,26,14,0.97);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+    border-bottom: 2px solid var(--saffron);
+    backdrop-filter: blur(8px);
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo .lotus { font-size: 26px; }
+  .nav-logo span {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--cream);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--saffron); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #2C1A0E 0%, #5C3A1E 60%, #3A6B35 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 80px 5% 60px;
+  }
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.07;
+    background-image:
+      radial-gradient(circle at 20% 20%, #E07B39 1px, transparent 1px),
+      radial-gradient(circle at 80% 80%, #E07B39 1px, transparent 1px),
+      radial-gradient(circle at 50% 50%, #FAF3E0 1px, transparent 1px);
+    background-size: 60px 60px, 60px 60px, 30px 30px;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: var(--saffron);
+    color: var(--white);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    font-weight: 700;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 8vw, 96px);
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 8px;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.3);
+  }
+  .hero h1 em {
+    color: var(--saffron);
+    font-style: italic;
+  }
+  .hero-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    color: var(--cream-dark);
+    margin-bottom: 16px;
+    font-style: italic;
+    opacity: 0.85;
+  }
+  .hero-desc {
+    font-size: 15px;
+    color: var(--cream);
+    opacity: 0.7;
+    max-width: 480px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+    letter-spacing: 0.3px;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--saffron);
+    color: var(--white);
+    border: none;
+    padding: 14px 36px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    font-family: 'Lato', sans-serif;
+  }
+  .btn-primary:hover { background: var(--saffron-dark); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.5);
+    padding: 14px 36px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, transform 0.1s;
+    font-family: 'Lato', sans-serif;
+  }
+  .btn-outline:hover { border-color: var(--saffron); color: var(--saffron); transform: translateY(-1px); }
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255,255,255,0.4);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint::after { content: '↓'; font-size: 18px; }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* SECTION BASE */
+  section { padding: 90px 5%; }
+  .section-tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--saffron);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    color: var(--text-dark);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 16px;
+    color: var(--text-light);
+    line-height: 1.7;
+    max-width: 560px;
+  }
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: var(--saffron);
+    margin: 20px 0;
+    border-radius: 2px;
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .about-visual { position: relative; }
+  .about-img-frame {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: linear-gradient(145deg, #8B5E3C, #5C3A1E);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-img-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(224,123,57,0.3) 0%, transparent 60%),
+      radial-gradient(circle at 70% 70%, rgba(58,107,53,0.2) 0%, transparent 50%);
+  }
+  .about-plate {
+    font-size: 120px;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.4));
+  }
+  .about-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: var(--saffron);
+    color: var(--white);
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    box-shadow: 0 4px 20px rgba(224,123,57,0.4);
+  }
+  .about-badge .years { font-size: 36px; line-height: 1; }
+  .about-badge .label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.9; }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 36px;
+  }
+  .stat-card {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 20px;
+    border-left: 3px solid var(--saffron);
+  }
+  .stat-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--saffron-dark);
+    font-weight: 700;
+  }
+  .stat-card .lbl {
+    font-size: 12px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* MENU */
+  .menu-section {
+    background: var(--cream);
+    text-align: center;
+  }
+  .menu-section .section-title,
+  .menu-section .section-sub { margin: 0 auto; }
+  .menu-section .divider { margin: 20px auto; }
+  .menu-tabs {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin: 40px 0 32px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: transparent;
+    border: 1.5px solid var(--cream-dark);
+    color: var(--text-light);
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    font-family: 'Lato', sans-serif;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--saffron);
+    border-color: var(--saffron);
+    color: var(--white);
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .menu-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    text-align: left;
+    border: 1px solid rgba(140,94,60,0.1);
+  }
+  .menu-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(92,58,30,0.12); }
+  .menu-card-img {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+  }
+  .menu-card-img.bg1 { background: linear-gradient(135deg, #F5D99A, #E8A84A); }
+  .menu-card-img.bg2 { background: linear-gradient(135deg, #C8E6A0, #7AB648); }
+  .menu-card-img.bg3 { background: linear-gradient(135deg, #F5C6A0, #E07B39); }
+  .menu-card-img.bg4 { background: linear-gradient(135deg, #F2C4D0, #D4537E); }
+  .menu-card-body { padding: 20px; }
+  .menu-card-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+  .menu-card-body p { font-size: 13px; color: var(--text-light); line-height: 1.6; margin-bottom: 12px; }
+  .menu-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--saffron-dark);
+    font-weight: 700;
+  }
+  .veg-tag {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--green);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .veg-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+
+  /* BRANCHES */
+  .branches { background: var(--brown); color: var(--white); }
+  .branches .section-title { color: var(--white); }
+  .branches .section-sub { color: rgba(255,255,255,0.65); }
+  .branches .divider { background: var(--saffron); }
+  .branches-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 50px;
+  }
+  .branch-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.25s;
+  }
+  .branch-card:hover { background: rgba(255,255,255,0.1); }
+  .branch-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--saffron);
+  }
+  .branch-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    color: rgba(224,123,57,0.12);
+    font-weight: 700;
+    position: absolute;
+    top: 10px; right: 20px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .branch-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--saffron);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .branch-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+  .branch-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .branch-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .branch-icon { font-size: 18px; color: var(--saffron); margin-top: 1px; flex-shrink: 0; }
+  .branch-row span { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.6; }
+  .branch-row strong {
+    color: var(--white);
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    opacity: 0.5;
+    margin-bottom: 2px;
+  }
+  .map-btn {
+    display: inline-block;
+    margin-top: 24px;
+    background: var(--saffron);
+    color: var(--white);
+    border: none;
+    padding: 12px 28px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: 'Lato', sans-serif;
+  }
+  .map-btn:hover { background: var(--saffron-dark); }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--white); text-align: center; }
+  .testimonials .divider { margin: 20px auto; }
+  .testimonials .section-sub { margin: 0 auto; }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 50px;
+    text-align: left;
+  }
+  .testi-card {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .testi-quote {
+    font-size: 48px;
+    color: var(--saffron);
+    font-family: 'Playfair Display', serif;
+    line-height: 0.7;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .testi-text {
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+  .av1 { background: var(--saffron); }
+  .av2 { background: var(--green); }
+  .av3 { background: var(--brown-light); }
+  .testi-name { font-size: 14px; font-weight: 700; color: var(--text-dark); }
+  .testi-loc { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+  .stars { color: var(--saffron); font-size: 14px; letter-spacing: 1px; margin-bottom: 2px; }
+
+  /* GALLERY STRIP */
+  .gallery-strip { background: var(--cream-dark); padding: 60px 0; overflow: hidden; }
+  .strip-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 32px;
+  }
+  .gallery-row {
+    display: flex;
+    gap: 16px;
+    padding: 0 5%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .gallery-row::-webkit-scrollbar { display: none; }
+  .gallery-item {
+    flex: 0 0 200px;
+    height: 200px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    transition: transform 0.25s;
+    cursor: default;
+  }
+  .gallery-item:hover { transform: scale(1.05); }
+  .gi1 { background: linear-gradient(135deg, #F5D99A, #E8A84A); }
+  .gi2 { background: linear-gradient(135deg, #C8E6A0, #7AB648); }
+  .gi3 { background: linear-gradient(135deg, #F5C6A0, #E07B39); }
+  .gi4 { background: linear-gradient(135deg, #D4E8F2, #5A9EC2); }
+  .gi5 { background: linear-gradient(135deg, #F2C4D0, #D4537E); }
+  .gi6 { background: linear-gradient(135deg, #E8D5F5, #9B6FC5); }
+
+  /* FOOTER */
+  footer { background: var(--text-dark); color: var(--cream); padding: 60px 5% 32px; }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+  .footer-brand .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .footer-brand p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 280px; }
+  .footer-col h4 {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--saffron);
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 10px; line-height: 1.5; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.35); }
+  .footer-saffron { color: var(--saffron); }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .about { grid-template-columns: 1fr; }
+    .about-visual { display: none; }
+    .branches-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+  @media (max-width: 600px) {
+    nav .nav-links { display: none; }
+    section { padding: 60px 5%; }
+    .hero-ctas { flex-direction: column; align-items: center; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a class="nav-logo" href="#hero">
+    <span class="lotus">🪷</span>
+    <span>Saravana Bhavan</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#branches">Branches</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Pure Vegetarian · South Indian Cuisine</div>
+    <h1>Saravana<br/><em>Bhavan</em></h1>
+    <p class="hero-sub">A taste of tradition, served with love</p>
+    <p class="hero-desc">Authentic South Indian flavours crafted with generations of culinary wisdom. Come dine with us — no delivery, just a warm seat and a hearty meal.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Explore Menu</button>
+      <button class="btn-outline" onclick="document.getElementById('branches').scrollIntoView({behavior:'smooth'})">Find a Branch</button>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual">
+    <div class="about-img-frame">
+      <span class="about-plate">🍽️</span>
+    </div>
+    <div class="about-badge">
+      <span class="years">25+</span>
+      <span class="label">Years</span>
+    </div>
+  </div>
+  <div>
+    <p class="section-tag">Our Story</p>
+    <h2 class="section-title">Where Every Meal Feels Like Home</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Saravana Bhavan was born from a simple belief — that great food brings people together. Rooted in authentic South Indian culinary tradition, every dish we serve carries the warmth and soul of a home kitchen.</p>
+    <p class="section-sub" style="margin-top:16px;">From crisp golden dosas at sunrise to piping hot sambar rice at noon, we serve only the freshest, most wholesome vegetarian fare — made fresh every day, without compromise.</p>
+    <div class="about-stats">
+      <div class="stat-card fade-up">
+        <div class="num">2</div>
+        <div class="lbl">Branches</div>
+      </div>
+      <div class="stat-card fade-up">
+        <div class="num">50+</div>
+        <div class="lbl">Menu Items</div>
+      </div>
+      <div class="stat-card fade-up">
+        <div class="num">100%</div>
+        <div class="lbl">Vegetarian</div>
+      </div>
+      <div class="stat-card fade-up">
+        <div class="num">Daily</div>
+        <div class="lbl">Fresh Prep</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <p class="section-tag">Our Specialities</p>
+  <h2 class="section-title">A Celebration of South Indian Flavours</h2>
+  <div class="divider"></div>
+  <p class="section-sub">Handcrafted with love, served with tradition. Every item on our menu is 100% vegetarian.</p>
+  <div class="menu-tabs">
+    <button class="tab-btn active" data-category="breakfast">Breakfast</button>
+    <button class="tab-btn" data-category="rice">Rice Meals</button>
+    <button class="tab-btn" data-category="tiffin">Tiffins</button>
+    <button class="tab-btn" data-category="sweets">Sweets</button>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+    <!-- Breakfast (default) -->
+    <div class="menu-card fade-up" data-category="breakfast">
+      <div class="menu-card-img bg1">🫓</div>
+      <div class="menu-card-body">
+        <h3>Masala Dosa</h3>
+        <p>Crispy golden crepe filled with spiced potato masala, served with chutneys &amp; sambar.</p>
+        <div class="menu-card-footer">
+          <span class="price">₹70</span>
+          <span class="veg-tag"><span class="veg-dot"></span> Veg</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card fade-up" data-category="breakfast">
+      <div class="menu-card-img bg2">🥣</div>
+      <div class="menu-card-body">
+        <h3>Ven Pongal</h3>
+        <p>Soft, comforting rice &amp; lentil porridge tempered with ghee, pepper, cumin &amp; cashews.</p>
+        <div class="menu-card-footer">
+          <span class="price">₹60</span>
+          <span class="veg-tag"><span class="veg-dot"></span> Veg</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card fade-up" data-category="breakfast">
+      <div class="menu-card-img bg3">🫔</div>
+      <div class="menu-card-body">
+        <h3>Idli Sambar</h3>
+        <p>Fluffy steamed rice cakes served with rich sambar and an assortment of chutneys.</p>
+        <div class="menu-card-footer">
+          <span class="price">₹50</span>
+          <span class="veg-tag"><span class="veg-dot"></span> Veg</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card fade-up" data-category="breakfast">
+      <div class="menu-card-img bg4">🥞</div>
+      <div class="menu-card-body">
+        <h3>Uttapam</h3>
+        <p>Thick soft pancake topped with onions, tomatoes, green chillies &amp; fresh coriander.</p>
+        <div class="menu-card-footer">
+          <span class="price">₹65</span>
+          <span class="veg-tag"><span class="veg-dot"></span> Veg</span>
+        </div>
+      </div>
+    </div>
+    <!-- Rice Meals -->
+    <div class="menu-card fade-up" data-category="rice" style="display:none">
+      <div class="menu-card-img bg3">🍛</div>
+      <div class="menu-card-body">
+        <h3>Full Meals</h3>
+        <p>Unlimited rice with rasam, sambar, kootu, poriyal, papad, pickle &amp; dessert.</p>
+        <div class="menu-card-footer">
+          <span class="price">₹130</span>
+          <span class="veg-tag"><span class="veg-dot"></span> Veg</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card fade-up" data-category="rice" style="display:none">
+      <div class="menu-card-img bg2">🍚</div>
+      <div class="menu-card-body">
+        <h3>Curd Rice</h3>
+        <p>Cooling tempered yogurt rice with mustard, curry leaves &amp; a dollop of pickle.</p>
+        <div class="menu-card-footer">
+          <span class="price">₹60</span>
+          <span class="veg-tag"><span class="veg-dot"></span> Veg</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card fade-up" data-category="rice" style="display:none">
+      <div class="menu-card-img bg1">🥘</div>
+      <div class="menu-card-body">
+        <h3>Sambar Rice</h3>
+        <p>Slow-cooked lentil vegetable stew poured generously over steamed white rice.</p>
+        <div class="menu-card-footer">
+          <span class="price">₹70</span>
+          <span class="veg-tag"><span class="veg-dot"></span> Veg</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card fade-up" data-category="rice" style="display:none">
+      <div class="menu-card-img bg4">🫙</div>
+      <div class="menu-card-body">
+        <h3>Tamarind Rice</h3>
+        <p>Tangy tamarind-flavoured rice with peanuts, dry chillies &amp; sesame seeds.</p>
+        <div class="menu-card-footer">
+          <span class="price">₹65</span>
+          <span class="veg-tag"><span class="veg-dot"></span> Veg</span>
+        </div>
+      </div>
+    </div>
+    <!-- Tiffins -->
+    <div class="menu-card fade-up" data-category="tiffin" style="display:none">
+      <div class="menu-card-img bg1">🥐</div>
+      <div class="menu-card-body">
+        <h3>Onion Rava Dosa</h3>
+        <p>Lacy, crispy semolina dosa loaded with onions &amp; green chillies. A crispy delight.</p>
+        <div class="menu-card-footer">
+          <span class="price">₹75</span>
+          <span class="veg-tag"><span class="veg-dot"></span> Veg</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card fade-up" data-category="tiffin" style="display:none">
+      <div class="menu-card-img bg2">🫙</div>
+      <div class="menu-card-body">
+        <h3>Upma</h3>
+        <p>Savory semolina porridge cooked with vegetables, tempered with mustard &amp; curry leaves.</p>
+        <div class="menu-card-footer">
+          <span class="price">₹45</span>
+          <span class="veg-tag"><span class="veg-dot"></span> Veg</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card fade-up" data-category="tiffin" style="display:none">
+      <div class="menu-card-img bg3">🥗</div>
+      <div class="menu-card-body">
+        <h3>Mini Tiffin</h3>
+        <p>A mini combo of idli, vada &amp; dosa served with chutneys &amp; sambar. Perfect starter.</p>
+        <div class="menu-card-footer">
+          <span class="price">₹90</span>
+          <span class="veg-tag"><span class="veg-dot"></span> Veg</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card fade-up" data-category="tiffin" style="display:none">
+      <div class="menu-card-img bg4">🫔</div>
+      <div class="menu-card-body">
+        <h3>Medu Vada</h3>
+        <p>Crispy fried lentil doughnuts with a fluffy centre, served with chutney &amp; sambar.</p>
+        <div class="menu-card-footer">
+          <span class="price">₹55</span>
+          <span class="veg-tag"><span class="veg-dot"></span> Veg</span>
+        </div>
+      </div>
+    </div>
+    <!-- Sweets -->
+    <div class="menu-card fade-up" data-category="sweets" style="display:none">
+      <div class="menu-card-img bg4">🍮</div>
+      <div class="menu-card-body">
+        <h3>Kesari</h3>
+        <p>Semolina halwa with saffron, cardamom &amp; ghee — a sweet, golden delight.</p>
+        <div class="menu-card-footer">
+          <span class="price">₹40</span>
+          <span class="veg-tag"><span class="veg-dot"></span> Veg</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card fade-up" data-category="sweets" style="display:none">
+      <div class="menu-card-img bg1">🍯</div>
+      <div class="menu-card-body">
+        <h3>Payasam</h3>
+        <p>Creamy vermicelli &amp; milk pudding sweetened with sugar, cardamom &amp; saffron.</p>
+        <div class="menu-card-footer">
+          <span class="price">₹50</span>
+          <span class="veg-tag"><span class="veg-dot"></span> Veg</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card fade-up" data-category="sweets" style="display:none">
+      <div class="menu-card-img bg2">🍬</div>
+      <div class="menu-card-body">
+        <h3>Mysore Pak</h3>
+        <p>Melt-in-mouth gram flour sweet cooked with generous amounts of ghee &amp; sugar.</p>
+        <div class="menu-card-footer">
+          <span class="price">₹35</span>
+          <span class="veg-tag"><span class="veg-dot"></span> Veg</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card fade-up" data-category="sweets" style="display:none">
+      <div class="menu-card-img bg3">🥮</div>
+      <div class="menu-card-body">
+        <h3>Gulab Jamun</h3>
+        <p>Soft milk-solid dumplings soaked in rose-scented sugar syrup. Pure indulgence.</p>
+        <div class="menu-card-footer">
+          <span class="price">₹45</span>
+          <span class="veg-tag"><span class="veg-dot"></span> Veg</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY STRIP -->
+<div class="gallery-strip">
+  <p class="strip-title">A Glimpse of Our Kitchen</p>
+  <div class="gallery-row">
+    <div class="gallery-item gi1">🫓</div>
+    <div class="gallery-item gi2">🥗</div>
+    <div class="gallery-item gi3">🍛</div>
+    <div class="gallery-item gi4">☕</div>
+    <div class="gallery-item gi5">🍮</div>
+    <div class="gallery-item gi6">🥮</div>
+    <div class="gallery-item gi1">🫙</div>
+    <div class="gallery-item gi3">🥘</div>
+  </div>
+</div>
+
+<!-- BRANCHES -->
+<section class="branches" id="branches">
+  <p class="section-tag">Visit Us</p>
+  <h2 class="section-title">Two Locations, One Heart</h2>
+  <div class="divider"></div>
+  <p class="section-sub">Walk in, find your seat, and let the food do the rest. No reservations needed — we always have room for you.</p>
+  <div class="branches-grid">
+    <div class="branch-card fade-up">
+      <div class="branch-num">01</div>
+      <p class="branch-label">Branch 01</p>
+      <h3>Anna Nagar</h3>
+      <div class="branch-info">
+        <div class="branch-row">
+          <span class="branch-icon">📍</span>
+          <span><strong>Address</strong>42, 3rd Avenue, Anna Nagar, Chennai — 600 040</span>
+        </div>
+        <div class="branch-row">
+          <span class="branch-icon">🕐</span>
+          <span><strong>Hours</strong>6:00 AM – 10:30 PM · Open Daily</span>
+        </div>
+        <div class="branch-row">
+          <span class="branch-icon">📞</span>
+          <span><strong>Phone</strong>+91 44 2626 1234</span>
+        </div>
+        <div class="branch-row">
+          <span class="branch-icon">🅿️</span>
+          <span>Street parking available · Wheelchair accessible</span>
+        </div>
+      </div>
+      <button class="map-btn" onclick="window.open('https://maps.google.com?q=Anna+Nagar+Chennai','_blank')">Get Directions</button>
+    </div>
+    <div class="branch-card fade-up">
+      <div class="branch-num">02</div>
+      <p class="branch-label">Branch 02</p>
+      <h3>T. Nagar</h3>
+      <div class="branch-info">
+        <div class="branch-row">
+          <span class="branch-icon">📍</span>
+          <span><strong>Address</strong>18, Usman Road, T. Nagar, Chennai — 600 017</span>
+        </div>
+        <div class="branch-row">
+          <span class="branch-icon">🕐</span>
+          <span><strong>Hours</strong>6:30 AM – 10:00 PM · Open Daily</span>
+        </div>
+        <div class="branch-row">
+          <span class="branch-icon">📞</span>
+          <span><strong>Phone</strong>+91 44 2434 5678</span>
+        </div>
+        <div class="branch-row">
+          <span class="branch-icon">🚇</span>
+          <span>Near T. Nagar Bus Terminus · Easy metro access</span>
+        </div>
+      </div>
+      <button class="map-btn" onclick="window.open('https://maps.google.com?q=T+Nagar+Chennai','_blank')">Get Directions</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <p class="section-tag">Guest Words</p>
+  <h2 class="section-title">What Our Guests Say</h2>
+  <div class="divider"></div>
+  <p class="section-sub">Real words from real food lovers who call Saravana Bhavan their favourite spot.</p>
+  <div class="testi-grid">
+    <div class="testi-card fade-up">
+      <span class="testi-quote">"</span>
+      <p class="testi-text">The Masala Dosa here is unmatched — crispy, perfectly spiced, and the sambar is divine. Been coming here for 10 years and it never disappoints.</p>
+      <div class="testi-author">
+        <div class="testi-avatar av1">RK</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="testi-name">Ramesh Kumar</div>
+          <div class="testi-loc">Anna Nagar Regular</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up">
+      <span class="testi-quote">"</span>
+      <p class="testi-text">The full meals here are a steal. Unlimited, fresh, and absolutely authentic. It's the kind of food that makes you close your eyes and smile.</p>
+      <div class="testi-author">
+        <div class="testi-avatar av2">PL</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="testi-name">Priya Lakshmi</div>
+          <div class="testi-loc">T. Nagar Visitor</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up">
+      <span class="testi-quote">"</span>
+      <p class="testi-text">The warmth of this place is special. The staff, the food, the aroma — everything feels like grandmother's kitchen. A Chennai gem!</p>
+      <div class="testi-author">
+        <div class="testi-avatar av3">SV</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="testi-name">Suresh Venkat</div>
+          <div class="testi-loc">Long-time Fan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-text">🪷 Saravana Bhavan</div>
+      <p>Serving authentic South Indian vegetarian cuisine with warmth, tradition, and love — since 1999. Come hungry, leave happy.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about" style="color:inherit;text-decoration:none;">About Us</a></li>
+        <li><a href="#menu" style="color:inherit;text-decoration:none;">Our Menu</a></li>
+        <li><a href="#branches" style="color:inherit;text-decoration:none;">Branch Locations</a></li>
+        <li><a href="#testimonials" style="color:inherit;text-decoration:none;">Guest Reviews</a></li>
+        <li><a href="#contact" style="color:inherit;text-decoration:none;">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Timings</h4>
+      <ul>
+        <li>Breakfast: 6:00 – 11:00 AM</li>
+        <li>Lunch: 11:00 AM – 3:30 PM</li>
+        <li>Snacks: 3:30 – 6:00 PM</li>
+        <li>Dinner: 6:00 – 10:30 PM</li>
+        <li>Open 365 Days</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Saravana Bhavan. All rights reserved. · <span class="footer-saffron">Dine in only · No home delivery</span></p>
+    <p>Made with 🧡 in Chennai</p>
+  </div>
+</footer>
+
+<script>
+  // Tab switching
+  const tabs = document.querySelectorAll('.tab-btn');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    const cat = t.dataset.category;
+    document.querySelectorAll('.menu-card').forEach(card => {
+      card.style.display = card.dataset.category === cat ? 'block' : 'none';
+    });
+    // Re-trigger fade
+    setTimeout(() => {
+      document.querySelectorAll('.menu-card[style*="block"]').forEach(card => {
+        card.classList.add('visible');
+      });
+    }, 50);
+  }));
+
+  // Scroll-triggered fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Init visible cards on load
+  document.querySelectorAll('.menu-card[data-category="breakfast"]').forEach(c => {
+    c.style.display = 'block';
+  });
+</script>
+</body>
+</html>
